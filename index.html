@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robb Report Vietnam — ĐỒNG HỒ CỦA NĂM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;900&family=Lato:wght@300;400;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-active-tab="1">
+  <header class="site-header">
+    <a href="#" class="brand-logo" aria-label="Robb Report Vietnam">
+      <img
+        src="./assets/logo.svg"
+        alt="Robb Report Vietnam"
+        class="brand-logo-img"
+      />
+    </a>
+  </header>
+
+  <main class="hero-3d">
+    <!-- ================= TAB 1: 3D WATCH + HEADLINE + SUBTEXT ================= -->
+    <section
+      class="hero-slide hero-slide--watch is-active"
+      id="heroSlide1"
+      role="tabpanel"
+      aria-label="Đồng hồ của năm 3D"
+    >
+      <h1 class="hero-headline" aria-label="Đồng Hồ Của Năm">ĐỒNG HỒ CỦA NĂM</h1>
+
+      <div class="watch-stage">
+        <canvas id="rolexCanvas" class="watch-canvas" aria-label="Rolex Datejust 3D Model"></canvas>
+        <div class="model-loader" id="modelLoader" aria-live="polite">
+          <span class="model-loader-dot"></span>
+          <span class="model-loader-text" id="modelLoaderText">Loading 3D…</span>
+        </div>
+      </div>
+
+      <p class="hero-subtext">
+        Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim
+      </p>
+    </section>
+
+    <!-- ================= TAB 2: AUTOPLAY HERO VIDEO ================= -->
+    <section
+      class="hero-slide hero-slide--video"
+      id="heroSlide2"
+      role="tabpanel"
+      aria-label="Xe hơi của năm"
+      aria-hidden="true"
+    >
+      <video
+        id="heroVideo"
+        class="hero-video"
+        src="./assets/hero-video.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+      ></video>
+
+      <div class="video-scrim" aria-hidden="true"></div>
+
+      <h2 class="hero-headline hero-headline--video" aria-label="Xe Hơi Của Năm">XE HƠI CỦA NĂM</h2>
+
+      <p class="hero-subtext hero-subtext--video">
+        Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim
+      </p>
+    </section>
+
+    <!-- ================= BOTTOM-RIGHT TAB SWITCHER (1 / 2) ================= -->
+    <div class="hero-tabs" role="tablist" aria-label="Hero slides">
+      <button
+        type="button"
+        class="hero-tab-btn is-active"
+        role="tab"
+        aria-selected="true"
+        aria-controls="heroSlide1"
+        data-tab="1"
+        title="Tab 1 — Đồng hồ của năm"
+      >
+        1
+      </button>
+      <button
+        type="button"
+        class="hero-tab-btn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="heroSlide2"
+        data-tab="2"
+        title="Tab 2 — Xe hơi của năm"
+      >
+        2
+      </button>
+    </div>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
