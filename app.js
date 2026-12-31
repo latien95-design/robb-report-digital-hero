@@ -15,10 +15,15 @@ const canvas = document.getElementById('rolexCanvas');
 const modelLoader = document.getElementById('modelLoader');
 const modelLoaderText = document.getElementById('modelLoaderText');
 
+const TAB_ORDER = ['1', '2', '3'];
+const AUTOPLAY_DELAY_MS = 4000;
+
 let activeTab = '1';
+let isUserDraggingWatch = false;
+let autoplayTimer = null;
 
 /* ==========================================================================
-   Three.js Studio Scene for ./assets/rolex_datejust.glb
+   Three.js Studio Scene for ./assets/rolex_datejust.glb (Tab 2)
    ========================================================================== */
 
 const scene = new THREE.Scene();
@@ -41,14 +46,12 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.12;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-// Studio HDRI reflections (makes polished steel & fluted bezel gleam)
 const pmrem = new THREE.PMREMGenerator(renderer);
 const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
 scene.environment = envRT.texture;
 scene.environmentIntensity = 1.15;
 pmrem.dispose();
 
-// Studio Key, Fill & Rim Lights
 const ambientLight = new THREE.AmbientLight(0xffffff, 0.45);
 scene.add(ambientLight);
 
@@ -64,7 +67,7 @@ const rimLight = new THREE.DirectionalLight(0xffffff, 1.25);
 rimLight.position.set(-2, 4, -5);
 scene.add(rimLight);
 
-// Smooth OrbitControls (360° rotation + subtle zoom + ultra-slow idle turntable spin)
+// Smooth OrbitControls (360° rotation + 30% faster idle turntable spin: 0.55 * 1.3 = 0.72)
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.dampingFactor = 0.065;
@@ -73,21 +76,25 @@ controls.minDistance = 2.6;
 controls.maxDistance = 7.5;
 controls.target.set(0, 0, 0);
 controls.autoRotate = true;
-controls.autoRotateSpeed = 0.55;
+controls.autoRotateSpeed = 0.72;
 
 let resumeAutoRotateTimer = null;
 controls.addEventListener('start', () => {
+  isUserDraggingWatch = true;
   controls.autoRotate = false;
   clearTimeout(resumeAutoRotateTimer);
+  clearTimeout(autoplayTimer);
 });
+
 controls.addEventListener('end', () => {
+  isUserDraggingWatch = false;
   clearTimeout(resumeAutoRotateTimer);
   resumeAutoRotateTimer = setTimeout(() => {
     controls.autoRotate = true;
   }, 2500);
+  scheduleAutoplay();
 });
 
-// Load local Rolex Datejust GLB
 const dracoLoader = new DRACOLoader();
 dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/');
 
@@ -99,7 +106,6 @@ gltfLoader.load(
   (gltf) => {
     const model = gltf.scene;
 
-    // Normalize size & center the watch cleanly in the stage
     const box = new THREE.Box3().setFromObject(model);
     const size = new THREE.Vector3();
     const center = new THREE.Vector3();
@@ -113,7 +119,6 @@ gltfLoader.load(
     model.scale.setScalar(scale);
     model.position.set(-center.x * scale, -center.y * scale, -center.z * scale);
 
-    // Ensure high anisotropy on dial & metal textures
     model.traverse((child) => {
       if (child.isMesh && child.material) {
         const mats = Array.isArray(child.material) ? child.material : [child.material];
@@ -155,7 +160,7 @@ if (typeof ResizeObserver !== 'undefined') {
 
 function animate() {
   requestAnimationFrame(animate);
-  if (activeTab === '1') {
+  if (activeTab === '2') {
     controls.update();
     renderer.render(scene, camera);
   }
@@ -163,10 +168,20 @@ function animate() {
 animate();
 
 /* ==========================================================================
-   Hero Tab Switching (Tab 1: 3D Watch / Tab 2: Video / Tab 3: Editorial Photo)
+   Hero Tab Switching & 4-Second Autoplay (Tab 1 -> Tab 2 -> Tab 3 -> Tab 1)
    ========================================================================== */
 
-const TAB_ORDER = ['1', '2', '3'];
+function scheduleAutoplay() {
+  clearTimeout(autoplayTimer);
+  if (isUserDraggingWatch) return;
+
+  autoplayTimer = setTimeout(() => {
+    if (isUserDraggingWatch) return;
+    const idx = TAB_ORDER.indexOf(activeTab);
+    const nextTab = TAB_ORDER[(idx + 1) % TAB_ORDER.length];
+    setActiveTab(nextTab);
+  }, AUTOPLAY_DELAY_MS);
+}
 
 function setActiveTab(tabId) {
   const key = TAB_ORDER.includes(String(tabId)) ? String(tabId) : '1';
@@ -187,7 +202,7 @@ function setActiveTab(tabId) {
     btn.setAttribute('aria-selected', String(active));
   });
 
-  if (key === '2' && heroVideo) {
+  if (key === '3' && heroVideo) {
     heroVideo.currentTime = 0;
     const playPromise = heroVideo.play();
     if (playPromise && typeof playPromise.catch === 'function') {
@@ -197,9 +212,11 @@ function setActiveTab(tabId) {
     heroVideo.pause();
   }
 
-  if (key === '1') {
+  if (key === '2') {
     resize();
   }
+
+  scheduleAutoplay();
 }
 
 tabButtons.forEach((btn) => {
@@ -217,3 +234,6 @@ window.addEventListener('keydown', (e) => {
     setActiveTab(TAB_ORDER[(idx - 1 + TAB_ORDER.length) % TAB_ORDER.length]);
   }
 });
+
+// Start 4-second autoplay immediately on load
+scheduleAutoplay();

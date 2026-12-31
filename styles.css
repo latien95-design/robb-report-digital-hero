@@ -18,6 +18,8 @@
   --bg-studio-light: #f8f8f6;
   --bg-studio-edge: #ecebe7;
   --text-ink: #111111;
+  --masthead-gold-dark-bg: #e2a273;
+  --masthead-gold-light-bg: #a3673b;
   --font-display: "Lato", "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mercury: "IMV-Mercury Display", Georgia, "Times New Roman", serif;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
@@ -51,19 +53,57 @@ button {
 }
 
 /* ==========================================================================
-   TOP CENTER LOGO
+   TOP EDITORIAL MASTHEAD + CENTER LOGO
    ========================================================================== */
 .site-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 76px;
+  padding: 20px 56px 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: 10px;
   z-index: 30;
   pointer-events: none;
+}
+
+.masthead-bar {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.masthead-item {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--masthead-gold-dark-bg);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.32);
+  white-space: nowrap;
+  user-select: none;
+  transition: color 0.45s var(--ease-editorial), text-shadow 0.45s var(--ease-editorial);
+}
+
+.masthead-item--left {
+  justify-self: start;
+}
+
+.masthead-item--center {
+  justify-self: center;
+}
+
+.masthead-item--right {
+  justify-self: end;
+}
+
+body[data-active-tab="2"] .masthead-item {
+  color: var(--masthead-gold-light-bg);
+  text-shadow: none;
 }
 
 .brand-logo {
@@ -75,19 +115,18 @@ button {
 }
 
 .brand-logo-img {
-  height: 30px;
+  height: 36px;
   width: auto;
   display: block;
-  filter: brightness(0);
-  opacity: 0.92;
+  filter: brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0, 0, 0, 0.38));
+  opacity: 0.96;
   user-select: none;
   transition: filter 0.45s var(--ease-editorial), opacity 0.45s var(--ease-editorial);
 }
 
-body[data-active-tab="2"] .brand-logo-img,
-body[data-active-tab="3"] .brand-logo-img {
-  filter: brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0, 0, 0, 0.38));
-  opacity: 0.96;
+body[data-active-tab="2"] .brand-logo-img {
+  filter: brightness(0);
+  opacity: 0.92;
 }
 
 /* ==========================================================================
@@ -109,7 +148,7 @@ body[data-active-tab="3"] .brand-logo-img {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.55s var(--ease-editorial), visibility 0.55s var(--ease-editorial);
+  transition: opacity 0.65s var(--ease-editorial), visibility 0.65s var(--ease-editorial);
 }
 
 .hero-slide.is-active {
@@ -118,16 +157,54 @@ body[data-active-tab="3"] .brand-logo-img {
   pointer-events: auto;
 }
 
-/* TAB 1: 3D Watch + Headline + Subtext */
+/* TAB 1: Full-Bleed Editorial Photo (Dấu ấn Nam Phương) */
+.hero-slide--jewelry {
+  background: #1a140d;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.video-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.28) 0%,
+    rgba(0, 0, 0, 0) 24%,
+    rgba(0, 0, 0, 0) 52%,
+    rgba(0, 0, 0, 0.72) 100%
+  );
+}
+
+.photo-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 13, 8, 0.34) 0%,
+    rgba(18, 13, 8, 0) 22%,
+    rgba(18, 13, 8, 0) 48%,
+    rgba(18, 13, 8, 0.78) 100%
+  );
+}
+
+/* TAB 2: 3D Watch + Headline + Subtext */
 .hero-slide--watch {
   display: flex;
   align-items: center;
   justify-content: center;
+  background: radial-gradient(circle at 50% 48%, #ffffff 0%, #f5f5f3 62%, var(--bg-studio-edge) 100%);
 }
 
 .hero-headline {
   position: absolute;
-  top: 23%;
+  top: 24%;
   left: 50%;
   transform: translateX(-50%);
   z-index: 5;
@@ -145,7 +222,29 @@ body[data-active-tab="3"] .brand-logo-img {
   user-select: none;
 }
 
-/* Centered Transparent 3D Watch Layer (+20% larger, 5px lower than previous) */
+.hero-headline--mercury {
+  top: auto;
+  bottom: 162px;
+  z-index: 20;
+  font-family: var(--font-mercury);
+  font-weight: 700;
+  font-size: clamp(44px, 6.4vw, 90pt);
+  line-height: 1.06;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: #ffffff;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.45);
+}
+
+.hero-headline--video {
+  top: auto;
+  bottom: 162px;
+  z-index: 20;
+  color: #ffffff;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.42);
+}
+
+/* Centered Transparent 3D Watch Layer (+20% larger, 5px lower) */
 .watch-stage {
   position: relative;
   z-index: 10;
@@ -226,7 +325,12 @@ body[data-active-tab="3"] .brand-logo-img {
   user-select: none;
 }
 
-/* TAB 2: Full-Bleed Autoplay Video */
+.hero-subtext--video {
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* TAB 3: Full-Bleed Autoplay Video */
 .hero-slide--video {
   background: #0d0d0d;
 }
@@ -238,72 +342,8 @@ body[data-active-tab="3"] .brand-logo-img {
   display: block;
 }
 
-.video-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.28) 0%,
-    rgba(0, 0, 0, 0) 24%,
-    rgba(0, 0, 0, 0) 52%,
-    rgba(0, 0, 0, 0.72) 100%
-  );
-}
-
-.hero-headline--video {
-  top: auto;
-  bottom: 162px;
-  z-index: 20;
-  color: #ffffff;
-  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.42);
-}
-
-.hero-subtext--video {
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
-}
-
-/* TAB 3: Full-Bleed Editorial Photo (Dấu ấn Nam Phương) */
-.hero-slide--jewelry {
-  background: #1a140d;
-}
-
-.hero-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  display: block;
-}
-
-.photo-scrim {
-  background: linear-gradient(
-    180deg,
-    rgba(18, 13, 8, 0.32) 0%,
-    rgba(18, 13, 8, 0) 22%,
-    rgba(18, 13, 8, 0) 48%,
-    rgba(18, 13, 8, 0.78) 100%
-  );
-}
-
-.hero-headline--mercury {
-  top: auto;
-  bottom: 162px;
-  z-index: 20;
-  font-family: var(--font-mercury);
-  font-weight: 400;
-  font-size: clamp(44px, 6.4vw, 90pt);
-  line-height: 1.06;
-  letter-spacing: 0.01em;
-  text-transform: none;
-  color: #ffffff;
-  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.45);
-}
-
 /* ==========================================================================
-   BOTTOM-RIGHT TAB SWITCHER (1 / 2) — Matches Photoshop Draft
+   BOTTOM-RIGHT TAB SWITCHER (1 / 2 / 3)
    ========================================================================== */
 .hero-tabs {
   position: absolute;
@@ -319,8 +359,8 @@ body[data-active-tab="3"] .brand-logo-img {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  border: 1px solid rgba(17, 17, 17, 0.35);
-  color: rgba(17, 17, 17, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.85);
   font-family: var(--font-display);
   font-size: 12px;
   font-weight: 400;
@@ -328,47 +368,57 @@ body[data-active-tab="3"] .brand-logo-img {
   align-items: center;
   justify-content: center;
   transition: all 0.25s ease;
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(0, 0, 0, 0.32);
   backdrop-filter: blur(6px);
 }
 
 .hero-tab-btn:hover {
-  border-color: #111111;
-  color: #111111;
+  border-color: #ffffff;
+  color: #ffffff;
   transform: scale(1.06);
 }
 
 .hero-tab-btn.is-active {
-  background: #111111;
-  border-color: #111111;
-  color: #ffffff;
-}
-
-/* High-contrast Tab Switcher over Video (Tab 2) and Photo (Tab 3) */
-body[data-active-tab="2"] .hero-tab-btn,
-body[data-active-tab="3"] .hero-tab-btn {
-  border-color: rgba(255, 255, 255, 0.55);
-  color: rgba(255, 255, 255, 0.85);
-  background: rgba(0, 0, 0, 0.32);
-}
-
-body[data-active-tab="2"] .hero-tab-btn:hover,
-body[data-active-tab="3"] .hero-tab-btn:hover {
-  border-color: #ffffff;
-  color: #ffffff;
-}
-
-body[data-active-tab="2"] .hero-tab-btn.is-active,
-body[data-active-tab="3"] .hero-tab-btn.is-active {
   background: #ffffff;
   border-color: #ffffff;
   color: #111111;
 }
 
+/* Light-studio Tab Switcher on Tab 2 (Watch 3D) */
+body[data-active-tab="2"] .hero-tab-btn {
+  border-color: rgba(17, 17, 17, 0.35);
+  color: rgba(17, 17, 17, 0.65);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+body[data-active-tab="2"] .hero-tab-btn:hover {
+  border-color: #111111;
+  color: #111111;
+}
+
+body[data-active-tab="2"] .hero-tab-btn.is-active {
+  background: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+
 @media (max-width: 900px) {
+  .site-header {
+    padding: 16px 20px 0;
+  }
+
+  .masthead-item {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+
+  .brand-logo-img {
+    height: 28px;
+  }
+
   .hero-headline {
     white-space: normal;
-    top: 17%;
+    top: 20%;
     font-size: clamp(38px, 10vw, 68px);
   }
 
@@ -378,7 +428,7 @@ body[data-active-tab="3"] .hero-tab-btn.is-active {
     bottom: 148px;
   }
 
-  .sketchfab-stage {
+  .watch-stage {
     width: 98vw;
     height: 66vh;
   }

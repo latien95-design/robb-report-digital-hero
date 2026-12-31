@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Robb Report Vietnam — ĐỒNG HỒ CỦA NĂM</title>
+  <title>Robb Report Vietnam — Dấu ấn Nam Phương</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;900&family=Lato:wght@300;400;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;900&family=Lato:wght@300;400;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 
   <script type="importmap">
@@ -19,7 +19,14 @@
   </script>
 </head>
 <body data-active-tab="1">
+  <!-- ================= EDITORIAL MASTHEAD + LOGO ================= -->
   <header class="site-header">
+    <div class="masthead-bar" aria-label="Issue masthead">
+      <span class="masthead-item masthead-item--left">VOL 11 - 2026</span>
+      <span class="masthead-item masthead-item--center">MẢNH GHÉP HOÀN HẢO</span>
+      <span class="masthead-item masthead-item--right">THƯỢNGLƯU</span>
+    </div>
+
     <a href="#" class="brand-logo" aria-label="Robb Report Vietnam">
       <img
         src="./assets/logo.svg"
@@ -30,14 +37,39 @@
   </header>
 
   <main class="hero-3d">
-    <!-- ================= TAB 1: 3D WATCH + HEADLINE + SUBTEXT ================= -->
+    <!-- ================= TAB 1: DẤU ẤN NAM PHƯƠNG ================= -->
     <section
-      class="hero-slide hero-slide--watch is-active"
+      class="hero-slide hero-slide--jewelry is-active"
       id="heroSlide1"
       role="tabpanel"
-      aria-label="Đồng hồ của năm 3D"
+      aria-label="Dấu ấn Nam Phương"
+      aria-hidden="false"
     >
-      <h1 class="hero-headline" aria-label="Đồng Hồ Của Năm">ĐỒNG HỒ CỦA NĂM</h1>
+      <img
+        class="hero-photo"
+        src="./assets/nam-phuong.jpg"
+        alt="Dấu ấn Nam Phương — LUALA Jewelry"
+      />
+
+      <div class="video-scrim photo-scrim" aria-hidden="true"></div>
+
+      <h1 class="hero-headline hero-headline--mercury" aria-label="Dấu ấn Nam Phương">Dấu ấn Nam Phương</h1>
+
+      <p class="hero-subtext hero-subtext--video">
+        Lấy cảm hứng từ Hoàng hậu Nam Phương, LUALA Jewelry kết nối di sản với<br />
+        nghệ thuật kim hoàn đương đại.
+      </p>
+    </section>
+
+    <!-- ================= TAB 2: 3D WATCH + HEADLINE + SUBTEXT ================= -->
+    <section
+      class="hero-slide hero-slide--watch"
+      id="heroSlide2"
+      role="tabpanel"
+      aria-label="Đồng hồ của năm 3D"
+      aria-hidden="true"
+    >
+      <h2 class="hero-headline" aria-label="Đồng Hồ Của Năm">ĐỒNG HỒ CỦA NĂM</h2>
 
       <div class="watch-stage">
         <canvas id="rolexCanvas" class="watch-canvas" aria-label="Rolex Datejust 3D Model"></canvas>
@@ -52,10 +84,10 @@
       </p>
     </section>
 
-    <!-- ================= TAB 2: AUTOPLAY HERO VIDEO ================= -->
+    <!-- ================= TAB 3: AUTOPLAY HERO VIDEO ================= -->
     <section
       class="hero-slide hero-slide--video"
-      id="heroSlide2"
+      id="heroSlide3"
       role="tabpanel"
       aria-label="Xe hơi của năm"
       aria-hidden="true"
@@ -80,30 +112,6 @@
       </p>
     </section>
 
-    <!-- ================= TAB 3: DẤU ẤN NAM PHƯƠNG ================= -->
-    <section
-      class="hero-slide hero-slide--jewelry"
-      id="heroSlide3"
-      role="tabpanel"
-      aria-label="Dấu ấn Nam Phương"
-      aria-hidden="true"
-    >
-      <img
-        class="hero-photo"
-        src="./assets/nam-phuong.jpg"
-        alt="Dấu ấn Nam Phương — LUALA Jewelry"
-      />
-
-      <div class="video-scrim photo-scrim" aria-hidden="true"></div>
-
-      <h2 class="hero-headline hero-headline--mercury" aria-label="Dấu ấn Nam Phương">Dấu ấn Nam Phương</h2>
-
-      <p class="hero-subtext hero-subtext--video">
-        Lấy cảm hứng từ Hoàng hậu Nam Phương, LUALA Jewelry kết nối di sản với<br />
-        nghệ thuật kim hoàn đương đại.
-      </p>
-    </section>
-
     <!-- ================= BOTTOM-RIGHT TAB SWITCHER (1 / 2 / 3) ================= -->
     <div class="hero-tabs" role="tablist" aria-label="Hero slides">
       <button
@@ -113,7 +121,7 @@
         aria-selected="true"
         aria-controls="heroSlide1"
         data-tab="1"
-        title="Tab 1 — Đồng hồ của năm"
+        title="Tab 1 — Dấu ấn Nam Phương"
       >
         1
       </button>
@@ -124,7 +132,7 @@
         aria-selected="false"
         aria-controls="heroSlide2"
         data-tab="2"
-        title="Tab 2 — Xe hơi của năm"
+        title="Tab 2 — Đồng hồ của năm"
       >
         2
       </button>
@@ -135,7 +143,7 @@
         aria-selected="false"
         aria-controls="heroSlide3"
         data-tab="3"
-        title="Tab 3 — Dấu ấn Nam Phương"
+        title="Tab 3 — Xe hơi của năm"
       >
         3
       </button>
