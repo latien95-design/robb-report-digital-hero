@@ -16,11 +16,14 @@ const modelLoader = document.getElementById('modelLoader');
 const modelLoaderText = document.getElementById('modelLoaderText');
 
 const TAB_ORDER = ['1', '2', '3'];
-const AUTOPLAY_DELAY_MS = 4000;
+const TAB_TITLES = {
+  '1': 'Robb Report Vietnam — Dấu ấn Nam Phương',
+  '2': 'Robb Report Vietnam — Đồng hồ của năm',
+  '3': 'Robb Report Vietnam — Xe hơi của năm',
+};
+const brandLogoBtn = document.getElementById('brandLogoBtn');
 
 let activeTab = '1';
-let isUserDraggingWatch = false;
-let autoplayTimer = null;
 
 /* ==========================================================================
    Three.js Studio Scene for ./assets/rolex_datejust.glb (Tab 2)
@@ -67,32 +70,27 @@ const rimLight = new THREE.DirectionalLight(0xffffff, 1.25);
 rimLight.position.set(-2, 4, -5);
 scene.add(rimLight);
 
-// Smooth OrbitControls (360° rotation + 30% faster idle turntable spin: 0.55 * 1.3 = 0.72)
+// Smooth OrbitControls (360° rotation + 30% faster idle turntable spin; wheel zoom disabled so page scroll is never trapped!)
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.dampingFactor = 0.065;
 controls.enablePan = false;
-controls.minDistance = 2.6;
-controls.maxDistance = 7.5;
+controls.enableZoom = false;
 controls.target.set(0, 0, 0);
 controls.autoRotate = true;
 controls.autoRotateSpeed = 0.72;
 
 let resumeAutoRotateTimer = null;
 controls.addEventListener('start', () => {
-  isUserDraggingWatch = true;
   controls.autoRotate = false;
   clearTimeout(resumeAutoRotateTimer);
-  clearTimeout(autoplayTimer);
 });
 
 controls.addEventListener('end', () => {
-  isUserDraggingWatch = false;
   clearTimeout(resumeAutoRotateTimer);
   resumeAutoRotateTimer = setTimeout(() => {
     controls.autoRotate = true;
   }, 2500);
-  scheduleAutoplay();
 });
 
 const dracoLoader = new DRACOLoader();
@@ -168,26 +166,15 @@ function animate() {
 animate();
 
 /* ==========================================================================
-   Hero Tab Switching & 4-Second Autoplay (Tab 1 -> Tab 2 -> Tab 3 -> Tab 1)
+   Hero Tab Switching (Manual via buttons or Left/Right arrow keys)
    ========================================================================== */
-
-function scheduleAutoplay() {
-  clearTimeout(autoplayTimer);
-  if (isUserDraggingWatch) return;
-
-  autoplayTimer = setTimeout(() => {
-    if (isUserDraggingWatch) return;
-    const idx = TAB_ORDER.indexOf(activeTab);
-    const nextTab = TAB_ORDER[(idx + 1) % TAB_ORDER.length];
-    setActiveTab(nextTab);
-  }, AUTOPLAY_DELAY_MS);
-}
 
 function setActiveTab(tabId) {
   const key = TAB_ORDER.includes(String(tabId)) ? String(tabId) : '1';
   activeTab = key;
 
   document.body.dataset.activeTab = key;
+  document.title = TAB_TITLES[key] || TAB_TITLES['1'];
 
   Object.entries(slides).forEach(([id, el]) => {
     if (!el) return;
@@ -203,7 +190,7 @@ function setActiveTab(tabId) {
   });
 
   if (key === '3' && heroVideo) {
-    heroVideo.currentTime = 0;
+    // Resume seamlessly from current position instead of resetting to 0s
     const playPromise = heroVideo.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(() => {});
@@ -215,8 +202,6 @@ function setActiveTab(tabId) {
   if (key === '2') {
     resize();
   }
-
-  scheduleAutoplay();
 }
 
 tabButtons.forEach((btn) => {
@@ -225,7 +210,15 @@ tabButtons.forEach((btn) => {
   });
 });
 
+if (brandLogoBtn) {
+  brandLogoBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+// Only switch Hero tabs with Left/Right arrows when Hero is in view (never hijack Magazine navigation!)
 window.addEventListener('keydown', (e) => {
+  if (window.scrollY > window.innerHeight * 0.45) return;
   const idx = TAB_ORDER.indexOf(activeTab);
   if (e.key === 'ArrowRight') {
     setActiveTab(TAB_ORDER[(idx + 1) % TAB_ORDER.length]);
@@ -234,6 +227,3 @@ window.addEventListener('keydown', (e) => {
     setActiveTab(TAB_ORDER[(idx - 1 + TAB_ORDER.length) % TAB_ORDER.length]);
   }
 });
-
-// Start 4-second autoplay immediately on load
-scheduleAutoplay();

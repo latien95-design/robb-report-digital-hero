@@ -27,13 +27,13 @@
       <span class="masthead-item masthead-item--right">THƯỢNGLƯU</span>
     </div>
 
-    <a href="#" class="brand-logo" aria-label="Robb Report Vietnam">
+    <button type="button" class="brand-logo" id="brandLogoBtn" aria-label="Robb Report Vietnam — Về đầu trang">
       <img
         src="./assets/logo.svg"
         alt="Robb Report Vietnam"
         class="brand-logo-img"
       />
-    </a>
+    </button>
   </header>
 
   <main class="hero-3d">
@@ -59,6 +59,15 @@
         Lấy cảm hứng từ Hoàng hậu Nam Phương, LUALA Jewelry kết nối di sản với<br />
         nghệ thuật kim hoàn đương đại.
       </p>
+
+      <button
+        type="button"
+        class="hero-cta-link"
+        data-open-page="28"
+        aria-label="Đọc bài viết Dấu ấn Nam Phương tại trang 28"
+      >
+        Đọc bài viết
+      </button>
     </section>
 
     <!-- ================= TAB 2: 3D WATCH + HEADLINE + SUBTEXT ================= -->
@@ -72,7 +81,7 @@
       <h2 class="hero-headline" aria-label="Đồng Hồ Của Năm">ĐỒNG HỒ CỦA NĂM</h2>
 
       <div class="watch-stage">
-        <canvas id="rolexCanvas" class="watch-canvas" aria-label="Rolex Datejust 3D Model"></canvas>
+        <canvas id="rolexCanvas" class="watch-canvas" aria-label="Rolex Oyster Perpetual Day-Date 3D Model"></canvas>
         <div class="model-loader" id="modelLoader" aria-live="polite">
           <span class="model-loader-dot"></span>
           <span class="model-loader-text" id="modelLoaderText">Loading 3D…</span>
@@ -80,8 +89,17 @@
       </div>
 
       <p class="hero-subtext">
-        Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim
+        Tuyệt tác cơ khí tôn vinh độ chính xác bậc thầy, nơi nghệ thuật chế tác Thụy Sĩ hòa quyện cùng bản sắc vượt thời gian.
       </p>
+
+      <button
+        type="button"
+        class="hero-cta-link hero-cta-link--dark"
+        data-open-page="1"
+        aria-label="Khám phá ấn phẩm điện tử"
+      >
+        Đọc bài viết
+      </button>
     </section>
 
     <!-- ================= TAB 3: AUTOPLAY HERO VIDEO ================= -->
@@ -108,8 +126,17 @@
       <h2 class="hero-headline hero-headline--video" aria-label="Xe Hơi Của Năm">XE HƠI CỦA NĂM</h2>
 
       <p class="hero-subtext hero-subtext--video">
-        Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim
+        Khi tốc độ, khí động học và nghệ thuật thủ công đỉnh cao hội tụ, định nghĩa lại trải nghiệm cầm lái thượng lưu.
       </p>
+
+      <button
+        type="button"
+        class="hero-cta-link"
+        data-open-page="1"
+        aria-label="Đọc bài viết Xe hơi của năm"
+      >
+        Đọc bài viết
+      </button>
     </section>
 
     <!-- ================= BOTTOM-RIGHT TAB SWITCHER (1 / 2 / 3) ================= -->
@@ -150,6 +177,161 @@
     </div>
   </main>
 
+  <!-- ================= ISSUU-STYLE DIGITAL MAGAZINE FLIPBOOK ================= -->
+  <section class="magazine-section" id="magazineSection" aria-label="Digital Edition Flipbook Reader">
+    <div class="magazine-intro">
+      <p class="magazine-eyebrow">ROBB REPORT VIETNAM · VOL 11 - 2026</p>
+      <h2 class="magazine-heading">Ấn phẩm Điện tử</h2>
+      <p class="magazine-desc">Lật từng trang tạp chí hoặc phóng to để khám phá trọn vẹn từng chi tiết.</p>
+    </div>
+
+    <div class="issuu-reader" id="issuuReader">
+      <!-- Main Dark Reading Stage -->
+      <div class="issuu-stage" id="issuuStage">
+        <!-- Left Navigation Arrow -->
+        <button type="button" class="issuu-arrow issuu-arrow--prev" id="flipPrevBtn" aria-label="Trang trước" title="Trang trước">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M15 5l-7 7 7 7"></path>
+          </svg>
+        </button>
+
+        <!-- Zoomable & Pannable Book Viewport -->
+        <div class="issuu-viewport" id="issuuViewport">
+          <div class="issuu-zoom-layer" id="issuuZoomLayer">
+            <div class="flipbook-book is-single-cover" id="flipbookBook">
+              <!-- Left Page Slot -->
+              <div class="flip-page flip-page--left" id="pageLeftSlot">
+                <canvas class="flip-page-canvas" id="canvasLeft"></canvas>
+                <div class="page-spine-shadow page-spine-shadow--left"></div>
+              </div>
+
+              <!-- Right Page Slot -->
+              <div class="flip-page flip-page--right" id="pageRightSlot">
+                <canvas class="flip-page-canvas" id="canvasRight"></canvas>
+                <div class="page-spine-shadow page-spine-shadow--right"></div>
+              </div>
+
+              <!-- Animated 3D Turning Leaf Overlay -->
+              <div class="flip-leaf" id="flipLeaf" aria-hidden="true">
+                <div class="flip-leaf-face flip-leaf-face--front">
+                  <canvas class="flip-page-canvas" id="canvasLeafFront"></canvas>
+                  <div class="flip-leaf-shade"></div>
+                </div>
+                <div class="flip-leaf-face flip-leaf-face--back">
+                  <canvas class="flip-page-canvas" id="canvasLeafBack"></canvas>
+                  <div class="flip-leaf-shade"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Navigation Arrow -->
+        <button type="button" class="issuu-arrow issuu-arrow--next" id="flipNextBtn" aria-label="Trang sau" title="Trang sau">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+
+        <!-- Loading Overlay -->
+        <div class="issuu-loader is-hidden" id="issuuLoader" aria-live="polite">
+          <span class="issuu-spinner"></span>
+          <span id="issuuLoaderText">Đang tải PDF…</span>
+        </div>
+
+        <!-- Thumbnail Overview Overlay (Issuu Grid View) -->
+        <div class="issuu-thumbs-overlay" id="issuuThumbsOverlay" hidden>
+          <div class="issuu-thumbs-header">
+            <span>Tất cả các trang</span>
+            <button type="button" class="issuu-thumbs-close" id="thumbsCloseBtn" aria-label="Đóng danh sách trang">✕</button>
+          </div>
+          <div class="issuu-thumbs-grid" id="issuuThumbsGrid"></div>
+        </div>
+      </div>
+
+      <!-- Issuu-Style Bottom Control Bar -->
+      <div class="issuu-toolbar">
+        <!-- Top Full-Width Scrubber Track -->
+        <div class="issuu-scrubber-wrap">
+          <input
+            type="range"
+            id="pageScrubber"
+            class="issuu-scrubber"
+            min="0"
+            max="4"
+            step="1"
+            value="0"
+            aria-label="Chuyển nhanh đến trang"
+          />
+        </div>
+
+        <div class="issuu-controls-row">
+          <!-- Left: Page Counter + Brand -->
+          <div class="issuu-controls-left">
+            <span class="issuu-page-counter" id="pageCounter">1 / 8</span>
+            <span class="issuu-brand-pill">ROBB REPORT · E-MAGAZINE</span>
+          </div>
+
+          <!-- Center: Thumbnails + Zoom Slider (Issuu Signature) -->
+          <div class="issuu-controls-center">
+            <button type="button" class="issuu-ctrl-btn" id="thumbsToggleBtn" aria-label="Xem lưới trang" title="Xem lưới trang">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              </svg>
+            </button>
+
+            <button type="button" class="issuu-ctrl-btn" id="zoomOutBtn" aria-label="Thu nhỏ" title="Thu nhỏ (-)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M5 12h14"></path>
+              </svg>
+            </button>
+
+            <input
+              type="range"
+              id="zoomSlider"
+              class="issuu-zoom-slider"
+              min="100"
+              max="260"
+              step="5"
+              value="100"
+              aria-label="Phóng to / Thu nhỏ"
+            />
+
+            <button type="button" class="issuu-ctrl-btn" id="zoomInBtn" aria-label="Phóng to" title="Phóng to (+)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+            </button>
+
+            <span class="issuu-zoom-value" id="zoomValue">100%</span>
+          </div>
+
+          <!-- Right: Upload PDF + Fullscreen -->
+          <div class="issuu-controls-right">
+            <input type="file" id="pdfFileInput" accept="application/pdf" class="sr-only-input" />
+            <label for="pdfFileInput" class="issuu-upload-btn" title="Thử mở một file PDF từ máy tính">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 16V4m0 0l-4 4m4-4l4 4"></path>
+                <path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"></path>
+              </svg>
+              <span>Mở PDF</span>
+            </label>
+
+            <button type="button" class="issuu-ctrl-btn" id="fullscreenBtn" aria-label="Toàn màn hình" title="Toàn màn hình">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <script type="module" src="./app.js"></script>
+  <script type="module" src="./flipbook.js"></script>
 </body>
 </html>

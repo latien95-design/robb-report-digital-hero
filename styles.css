@@ -36,12 +36,18 @@
 html,
 body {
   width: 100%;
-  height: 100%;
+  min-height: 100%;
   background: var(--bg-studio-light);
   color: var(--text-ink);
   font-family: var(--font-display);
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 button {
@@ -56,7 +62,7 @@ button {
    TOP EDITORIAL MASTHEAD + CENTER LOGO
    ========================================================================== */
 .site-header {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   right: 0;
@@ -110,12 +116,20 @@ body[data-active-tab="2"] .masthead-item {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  margin-top: 5px;
   text-decoration: none;
   pointer-events: auto;
+  outline: none;
+}
+
+.brand-logo:focus-visible {
+  outline: 2px solid var(--masthead-gold-dark-bg);
+  outline-offset: 6px;
+  border-radius: 4px;
 }
 
 .brand-logo-img {
-  height: 36px;
+  height: 43px;
   width: auto;
   display: block;
   filter: brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0, 0, 0, 0.38));
@@ -210,10 +224,10 @@ body[data-active-tab="2"] .brand-logo-img {
   z-index: 5;
   width: 92vw;
   text-align: center;
-  font-family: var(--font-display);
-  font-weight: 900;
+  font-family: var(--font-mercury);
+  font-weight: 400;
   font-size: clamp(42px, 6.2vw, 90pt);
-  line-height: 1.02;
+  line-height: 1.04;
   letter-spacing: 0.015em;
   color: var(--text-ink);
   text-transform: uppercase;
@@ -224,10 +238,10 @@ body[data-active-tab="2"] .brand-logo-img {
 
 .hero-headline--mercury {
   top: auto;
-  bottom: 162px;
+  bottom: 186px;
   z-index: 20;
   font-family: var(--font-mercury);
-  font-weight: 700;
+  font-weight: 400;
   font-size: clamp(44px, 6.4vw, 90pt);
   line-height: 1.06;
   letter-spacing: 0.01em;
@@ -238,10 +252,52 @@ body[data-active-tab="2"] .brand-logo-img {
 
 .hero-headline--video {
   top: auto;
-  bottom: 162px;
+  bottom: 186px;
   z-index: 20;
+  font-family: var(--font-mercury);
+  font-weight: 400;
   color: #ffffff;
   text-shadow: 0 4px 28px rgba(0, 0, 0, 0.42);
+}
+
+.hero-slide--jewelry .hero-subtext,
+.hero-slide--watch .hero-subtext,
+.hero-slide--video .hero-subtext {
+  bottom: 106px;
+}
+
+.hero-cta-link {
+  position: absolute;
+  left: 50%;
+  bottom: 50px;
+  transform: translateX(-50%);
+  z-index: 22;
+  padding: 4px 2px 5px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.hero-cta-link:hover {
+  color: var(--masthead-gold-dark-bg);
+  border-bottom-color: var(--masthead-gold-dark-bg);
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.hero-cta-link--dark {
+  color: var(--text-ink);
+  border-bottom-color: rgba(17, 17, 17, 0.72);
+  text-shadow: none;
+}
+
+.hero-cta-link--dark:hover {
+  color: var(--masthead-gold-light-bg);
+  border-bottom-color: var(--masthead-gold-light-bg);
 }
 
 /* Centered Transparent 3D Watch Layer (+20% larger, 5px lower) */
@@ -306,7 +362,7 @@ body[data-active-tab="2"] .brand-logo-img {
   50% { opacity: 1; transform: scale(1.15); }
 }
 
-/* Bottom Subtext (Lato Light 14pt) */
+/* Bottom Subtext (Lato Regular 14pt) */
 .hero-subtext {
   position: absolute;
   left: 50%;
@@ -316,7 +372,7 @@ body[data-active-tab="2"] .brand-logo-img {
   width: min(88vw, 760px);
   text-align: center;
   font-family: var(--font-display);
-  font-weight: 300;
+  font-weight: 400;
   font-size: 14pt;
   line-height: 1.55;
   letter-spacing: 0.01em;
@@ -413,33 +469,850 @@ body[data-active-tab="2"] .hero-tab-btn.is-active {
   }
 
   .brand-logo-img {
-    height: 28px;
+    height: 34px;
   }
 
   .hero-headline {
     white-space: normal;
-    top: 20%;
-    font-size: clamp(38px, 10vw, 68px);
+    top: 17%;
+    font-size: clamp(34px, 9.2vw, 60px);
   }
 
   .hero-headline--video,
   .hero-headline--mercury {
     top: auto;
-    bottom: 148px;
+    bottom: 176px;
+  }
+
+  .hero-slide--jewelry .hero-subtext,
+  .hero-slide--watch .hero-subtext,
+  .hero-slide--video .hero-subtext {
+    bottom: 106px;
+  }
+
+  .hero-cta-link {
+    bottom: 62px;
+    font-size: 12.5px;
   }
 
   .watch-stage {
-    width: 98vw;
-    height: 66vh;
+    width: 92vw;
+    height: 46vh;
+    margin-top: 28px;
+    transform: translateY(0);
   }
 
   .hero-subtext {
-    bottom: 72px;
+    bottom: 106px;
     font-size: 13px;
   }
 
   .hero-tabs {
-    right: 24px;
-    bottom: 24px;
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 18px;
+  }
+}
+
+/* ==========================================================================
+   ISSUU-STYLE DIGITAL MAGAZINE FLIPBOOK SECTION
+   ========================================================================== */
+.magazine-section {
+  position: relative;
+  width: 100%;
+  padding: 84px 40px 104px;
+  background: #141417;
+  color: #f4f2ee;
+}
+
+.magazine-intro {
+  max-width: 760px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.magazine-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--masthead-gold-dark-bg);
+  margin-bottom: 10px;
+}
+
+.magazine-heading {
+  font-family: var(--font-mercury);
+  font-size: clamp(32px, 3.8vw, 52px);
+  font-weight: 400;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.magazine-desc {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(244, 242, 238, 0.72);
+  line-height: 1.6;
+}
+
+/* Main Issuu Reader Container */
+.issuu-reader {
+  max-width: 1320px;
+  margin: 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #3a3a44;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.issuu-reader:fullscreen {
+  max-width: none;
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+}
+
+.issuu-stage {
+  position: relative;
+  width: 100%;
+  height: min(76vh, 760px);
+  min-height: 520px;
+  background: radial-gradient(circle at 50% 48%, #474753 0%, #373741 68%, #2e2e37 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+}
+
+.issuu-reader:fullscreen .issuu-stage {
+  flex: 1;
+  height: auto;
+}
+
+/* Left / Right Flip Arrows (High-contrast frosted pill over bright zoomed pages) */
+.issuu-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+  width: 48px;
+  height: 72px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(18, 18, 24, 0.44);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.issuu-arrow:hover:not(:disabled) {
+  background: rgba(18, 18, 24, 0.72);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #ffffff;
+}
+
+.issuu-arrow:disabled {
+  opacity: 0.22;
+  cursor: default;
+}
+
+.issuu-arrow--prev {
+  left: 14px;
+}
+
+.issuu-arrow--next {
+  right: 14px;
+}
+
+.issuu-arrow svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* Zoom & Pan Viewport */
+.issuu-viewport {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 28px 72px;
+}
+
+.issuu-viewport.is-zoomed {
+  cursor: grab;
+}
+
+.issuu-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.issuu-zoom-layer {
+  transform-origin: center center;
+  transition: transform 0.22s ease-out;
+  will-change: transform;
+}
+
+.issuu-viewport.is-dragging .issuu-zoom-layer {
+  transition: none;
+}
+
+/* 3D Flipbook Spread */
+.flipbook-book {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 2200px;
+  filter: drop-shadow(0 22px 42px rgba(0, 0, 0, 0.45));
+}
+
+.flip-page {
+  position: relative;
+  width: min(36vw, 440px);
+  aspect-ratio: 0.75;
+  background: #ffffff;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12), 0 16px 38px rgba(0, 0, 0, 0.42);
+}
+
+.flipbook-book.is-single-back .flip-page--left,
+.flipbook-book.is-single-cover .flip-page--right {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.16), 0 20px 48px rgba(0, 0, 0, 0.52);
+}
+
+.flipbook-book.is-single-cover .flip-page--left {
+  display: none;
+}
+
+.flipbook-book.is-single-back .flip-page--right {
+  display: none;
+}
+
+.flip-page-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Realistic Center Spine Crease Shadow */
+.page-spine-shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 36px;
+  pointer-events: none;
+}
+
+.page-spine-shadow--left {
+  right: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.22) 100%);
+}
+
+.page-spine-shadow--right {
+  left: 0;
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.22) 100%);
+}
+
+.flipbook-book.is-single-cover .page-spine-shadow,
+.flipbook-book.is-single-back .page-spine-shadow {
+  display: none;
+}
+
+/* 3D Turning Page Leaf */
+.flip-leaf {
+  position: absolute;
+  top: 0;
+  width: min(36vw, 440px);
+  aspect-ratio: 0.75;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 15;
+}
+
+.flip-leaf.is-flipping-next {
+  right: 0;
+  transform-origin: left center;
+  opacity: 1;
+  animation: flipPageNext 0.56s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+.flip-leaf.is-flipping-prev {
+  left: 0;
+  transform-origin: right center;
+  opacity: 1;
+  animation: flipPagePrev 0.56s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+.flip-leaf-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
+}
+
+.flip-leaf-face--back {
+  transform: rotateY(180deg);
+}
+
+.flip-leaf-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.1) 100%);
+  pointer-events: none;
+}
+
+@keyframes flipPageNext {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(-180deg); }
+}
+
+@keyframes flipPagePrev {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(180deg); }
+}
+
+/* Loader */
+.issuu-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: rgba(34, 34, 42, 0.84);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+}
+
+.issuu-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.issuu-spinner {
+  width: 28px;
+  height: 28px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: var(--masthead-gold-dark-bg);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Thumbnail Grid Overlay */
+.issuu-thumbs-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 28;
+  background: rgba(24, 24, 30, 0.96);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  padding: 22px 28px;
+}
+
+.issuu-thumbs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.issuu-thumbs-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.issuu-thumbs-close:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.issuu-thumbs-grid {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 16px;
+  align-content: start;
+  padding: 2px 6px 14px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) rgba(255, 255, 255, 0.04);
+}
+
+.issuu-thumbs-grid::-webkit-scrollbar {
+  width: 8px;
+}
+
+.issuu-thumbs-grid::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+}
+
+.issuu-thumbs-grid::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.26);
+  border-radius: 999px;
+}
+
+.issuu-thumbs-grid::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.thumb-spread-btn {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid transparent;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.thumb-spread-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.thumb-spread-btn.is-current {
+  border-color: var(--masthead-gold-dark-bg);
+  background: rgba(226, 162, 115, 0.14);
+}
+
+.thumb-spread-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: 100px;
+  overflow: hidden;
+}
+
+.thumb-spread-preview img {
+  height: 100%;
+  max-width: 49%;
+  object-fit: contain;
+  display: block;
+  background: #2b2b34;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.thumb-spread-preview img:only-child {
+  max-width: 100%;
+}
+
+.thumb-spread-label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Issuu-Style Bottom Toolbar */
+.issuu-toolbar {
+  background: #23232a;
+  padding: 4px 20px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.issuu-scrubber-wrap {
+  width: 100%;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.issuu-scrubber {
+  width: 100%;
+  height: 24px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+}
+
+.issuu-scrubber::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.issuu-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.issuu-scrubber:hover::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+
+.issuu-scrubber::-moz-range-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.issuu-scrubber::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+.issuu-controls-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.issuu-controls-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.issuu-page-counter {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #ffffff;
+  min-width: 58px;
+}
+
+.issuu-brand-pill {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.55);
+  text-transform: uppercase;
+}
+
+.issuu-controls-center {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.issuu-controls-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.issuu-ctrl-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.84);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.issuu-ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.issuu-ctrl-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.issuu-zoom-slider {
+  width: 118px;
+  appearance: none;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+  outline: none;
+  cursor: pointer;
+}
+
+.issuu-zoom-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.issuu-zoom-value {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.72);
+  min-width: 38px;
+}
+
+.sr-only-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.issuu-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.issuu-upload-btn:hover {
+  border-color: var(--masthead-gold-dark-bg);
+  background: rgba(226, 162, 115, 0.14);
+}
+
+.issuu-upload-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Short Landscape Desktop / iPad Landscape (e.g. 1024x768) */
+@media (min-width: 901px) and (max-height: 820px) {
+  .hero-slide--watch .hero-headline {
+    top: 17%;
+  }
+
+  .watch-stage {
+    height: min(76vh, 620px);
+    margin-top: 10px;
+    transform: translateY(12px);
+  }
+}
+
+/* Tablet & Touch-Friendly Hit Targets (<= 1024px) */
+@media (max-width: 1024px) {
+  .hero-cta-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 10px;
+  }
+
+  .hero-tab-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 13px;
+  }
+
+  .issuu-ctrl-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .issuu-upload-btn {
+    min-height: 38px;
+  }
+}
+
+/* iPad Portrait (<= 900px): Keep Zoom Slider & % Readout Visible */
+@media (max-width: 900px) {
+  .magazine-section {
+    padding: 56px 20px 72px;
+  }
+
+  .issuu-stage {
+    height: 58vh;
+    min-height: 420px;
+  }
+
+  .issuu-viewport {
+    padding: 18px 66px;
+  }
+
+  .issuu-arrow {
+    width: 40px;
+    height: 58px;
+  }
+
+  .issuu-arrow--prev {
+    left: 10px;
+  }
+
+  .issuu-arrow--next {
+    right: 10px;
+  }
+
+  .issuu-toolbar {
+    padding: 4px 14px 12px;
+  }
+
+  .flip-page,
+  .flip-leaf {
+    width: min(37vw, 320px);
+  }
+
+  .issuu-brand-pill {
+    display: none;
+  }
+
+  .issuu-zoom-slider {
+    width: 96px;
+  }
+}
+
+/* Mobile Portrait (<= 640px): Single-Page Mode + 2-Column Thumbnails + Zoom % */
+@media (max-width: 640px) {
+  .magazine-section {
+    padding: 48px 12px 64px;
+  }
+
+  .issuu-stage {
+    height: auto;
+    min-height: 410px;
+    padding: 18px 0;
+  }
+
+  .issuu-viewport {
+    padding: 8px 46px;
+  }
+
+  .issuu-arrow {
+    width: 34px;
+    height: 48px;
+  }
+
+  .issuu-arrow--prev {
+    left: 6px;
+  }
+
+  .issuu-arrow--next {
+    right: 6px;
+  }
+
+  .flip-page,
+  .flip-leaf {
+    width: min(70vw, 268px);
+  }
+
+  .issuu-zoom-slider {
+    display: none;
+  }
+
+  .issuu-toolbar {
+    padding: 4px 10px 10px;
+  }
+
+  .issuu-controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .issuu-page-counter {
+    min-width: auto;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .issuu-controls-center {
+    gap: 2px;
+  }
+
+  .issuu-controls-right {
+    gap: 4px;
+  }
+
+  .issuu-ctrl-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .issuu-zoom-value {
+    display: inline-block;
+    font-size: 11px;
+    min-width: 32px;
+    text-align: center;
+  }
+
+  .issuu-upload-btn {
+    min-height: 34px;
+    padding: 0 8px;
+  }
+
+  .issuu-upload-btn span {
+    display: none;
+  }
+
+  .issuu-thumbs-overlay {
+    padding: 16px 14px;
+  }
+
+  .issuu-thumbs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .thumb-spread-preview {
+    height: 124px;
   }
 }
