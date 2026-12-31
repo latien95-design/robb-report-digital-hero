@@ -5,8 +5,11 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const tabButtons = document.querySelectorAll('.hero-tab-btn');
-const slide1 = document.getElementById('heroSlide1');
-const slide2 = document.getElementById('heroSlide2');
+const slides = {
+  '1': document.getElementById('heroSlide1'),
+  '2': document.getElementById('heroSlide2'),
+  '3': document.getElementById('heroSlide3'),
+};
 const heroVideo = document.getElementById('heroVideo');
 const canvas = document.getElementById('rolexCanvas');
 const modelLoader = document.getElementById('modelLoader');
@@ -160,35 +163,41 @@ function animate() {
 animate();
 
 /* ==========================================================================
-   Hero Tab Switching (Tab 1: 3D Watch / Tab 2: Autoplay Video)
+   Hero Tab Switching (Tab 1: 3D Watch / Tab 2: Video / Tab 3: Editorial Photo)
    ========================================================================== */
 
+const TAB_ORDER = ['1', '2', '3'];
+
 function setActiveTab(tabId) {
-  activeTab = String(tabId) === '2' ? '2' : '1';
-  const isTab1 = activeTab === '1';
+  const key = TAB_ORDER.includes(String(tabId)) ? String(tabId) : '1';
+  activeTab = key;
 
-  document.body.dataset.activeTab = activeTab;
+  document.body.dataset.activeTab = key;
 
-  slide1.classList.toggle('is-active', isTab1);
-  slide1.setAttribute('aria-hidden', String(!isTab1));
-
-  slide2.classList.toggle('is-active', !isTab1);
-  slide2.setAttribute('aria-hidden', String(isTab1));
+  Object.entries(slides).forEach(([id, el]) => {
+    if (!el) return;
+    const isCurrent = id === key;
+    el.classList.toggle('is-active', isCurrent);
+    el.setAttribute('aria-hidden', String(!isCurrent));
+  });
 
   tabButtons.forEach((btn) => {
-    const active = btn.dataset.tab === activeTab;
+    const active = btn.dataset.tab === key;
     btn.classList.toggle('is-active', active);
     btn.setAttribute('aria-selected', String(active));
   });
 
-  if (!isTab1 && heroVideo) {
+  if (key === '2' && heroVideo) {
     heroVideo.currentTime = 0;
     const playPromise = heroVideo.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(() => {});
     }
-  } else if (isTab1 && heroVideo) {
+  } else if (heroVideo) {
     heroVideo.pause();
+  }
+
+  if (key === '1') {
     resize();
   }
 }
@@ -200,6 +209,11 @@ tabButtons.forEach((btn) => {
 });
 
 window.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowRight') setActiveTab('2');
-  if (e.key === 'ArrowLeft') setActiveTab('1');
+  const idx = TAB_ORDER.indexOf(activeTab);
+  if (e.key === 'ArrowRight') {
+    setActiveTab(TAB_ORDER[(idx + 1) % TAB_ORDER.length]);
+  }
+  if (e.key === 'ArrowLeft') {
+    setActiveTab(TAB_ORDER[(idx - 1 + TAB_ORDER.length) % TAB_ORDER.length]);
+  }
 });
